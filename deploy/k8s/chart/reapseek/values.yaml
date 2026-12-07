@@ -93,6 +93,29 @@ observability:
     requests: { cpu: 200m, memory: 768Mi }
     limits: { cpu: "2", memory: 1536Mi }
 
+clusterMetrics:
+  enabled: true
+  scrapeInterval: 30s
+  remoteWriteUrl: http://lgtm:9090/api/v1/write
+  cadvisorKeep: container_cpu_usage_seconds_total|container_memory_working_set_bytes|container_spec_memory_limit_bytes|container_oom_events_total|container_cpu_cfs_throttled_periods_total|container_cpu_cfs_periods_total
+  nodeExporter:
+    image: quay.io/prometheus/node-exporter:v1.10.2
+    resources:
+      requests: { cpu: 10m, memory: 24Mi }
+      limits: { cpu: 200m, memory: 64Mi }
+  kubeStateMetrics:
+    image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.17.0
+    collect: [nodes, pods, deployments, horizontalpodautoscalers]
+    keep: kube_node_status_condition|kube_node_status_allocatable|kube_node_status_capacity|kube_node_info|kube_node_spec_unschedulable|kube_pod_container_resource_requests|kube_pod_container_resource_limits|kube_pod_status_phase|kube_pod_info|kube_pod_container_status_restarts_total|kube_pod_container_status_last_terminated_reason|kube_pod_status_reason|kube_deployment_status_replicas.*|kube_deployment_spec_replicas|kube_horizontalpodautoscaler_.*
+    resources:
+      requests: { cpu: 10m, memory: 32Mi }
+      limits: { cpu: 200m, memory: 128Mi }
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.140.0
+    resources:
+      requests: { cpu: 20m, memory: 96Mi }
+      limits: { cpu: 500m, memory: 256Mi }
+
 reapdeep:
   ingestUrl: http://host.docker.internal:8000
   apiUrl: http://host.docker.internal:8001
