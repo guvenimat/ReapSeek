@@ -478,7 +478,7 @@ cd deploy/k8s
 |---|---|
 | `deploy/k8s/chart/reapseek` | Helm chart: API, worker, sandbox, storefront, back office, optional live simulator, PostgreSQL, Redis, OpenSearch, Mailpit and Grafana LGTM |
 | Probes | The API has `/livez` (liveness) and `/healthz` (readiness: database and search); the worker's liveness is its outbox heartbeat (`ReapSeek.Worker health heartbeat`) |
-| Autoscaling | The API runs 4 to 8 replicas with an HPA on CPU; a Kyverno policy (`deploy/k8s/policies`) rejects any HPA above 16 replicas in the namespace |
+| Autoscaling | The API runs 4 to 8 replicas with an HPA on CPU; a Kyverno policy (`deploy/k8s/policies`) rejects any HPA above 16 replicas in the namespace. ReapOps may raise the `api` ceiling temporarily (an approved, expiring `CapacityOverride`), always within that Kyverno cap; Argo CD ignores `spec.maxReplicas` and the `ops.reapops.dev/*` annotations on that HPA so it does not undo the override, which also means a ceiling change in Git reaches the cluster only after `kubectl -n reapseek patch hpa api` or a temporary removal of the ignore rule |
 | Limits | Every container has requests and limits; a ResourceQuota and LimitRange bound the namespace |
 | Ordering | Argo CD sync waves: data stores, then the migration Job (a sync hook), then the API, worker and autoscaler, then the web apps; the simulator backfill is a hook that skips when data exists |
 | Secrets | Created from `deploy/local/.env` by `up.ps1`, never committed. ReapDeep keys are left out unless `-ConnectReapDeep` is given, so a fresh cluster does not mix its customer ids into the ReapDeep project used by Docker Compose |

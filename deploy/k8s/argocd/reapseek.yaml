@@ -14,9 +14,19 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: reapseek
+  ignoreDifferences:
+    - group: autoscaling
+      kind: HorizontalPodAutoscaler
+      name: api
+      namespace: reapseek
+      jsonPointers:
+        - /spec/maxReplicas
+        - /metadata/annotations/ops.reapops.dev~1original-max-replicas
+        - /metadata/annotations/ops.reapops.dev~1override
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      - RespectIgnoreDifferences=true
