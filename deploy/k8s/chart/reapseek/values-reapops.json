@@ -5,5 +5,10 @@
         "cpu": "600m"
       }
     }
+  },
+  "rateLimits": {
+    "requestsPerMinute": {
+      "search": "600"
+    }
   }
 }
