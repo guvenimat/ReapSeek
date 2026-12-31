@@ -1,1 +1,9 @@
-{}
+{
+  "worker": {
+    "resources": {
+      "limits": {
+        "cpu": "600m"
+      }
+    }
+  }
+}
