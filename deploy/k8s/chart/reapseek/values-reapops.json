@@ -1,1 +1,9 @@
-{}
+{
+  "sandbox": {
+    "resources": {
+      "limits": {
+        "memory": "224Mi"
+      }
+    }
+  }
+}
