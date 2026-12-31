@@ -12,6 +12,15 @@ hosts:
   mailpit: mail.localhost
 publicPort: 8080
 
+rateLimits:
+  burstSeconds: 10
+  requestsPerMinute:
+    auth: 300
+    search: 1200
+  paths:
+    auth: [/api/v1/auth]
+    search: [/api/v1/search, /search]
+
 api:
   autoscaling:
     minReplicas: 4
