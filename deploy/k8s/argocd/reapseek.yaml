@@ -11,6 +11,8 @@ spec:
     path: deploy/k8s/chart/reapseek
     helm:
       releaseName: reapseek
+      valueFiles:
+        - values-reapops.json
   destination:
     server: https://kubernetes.default.svc
     namespace: reapseek

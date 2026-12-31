@@ -55,7 +55,7 @@ Run { kubectl apply -f (Join-Path $k8s "policies") | Out-Null }
 
 if ($Local) {
     Step "Installing ReapSeek with Helm from the working tree"
-    Run { helm upgrade --install reapseek (Join-Path $k8s "chart\reapseek") -n reapseek --set simulator.live=true --wait --timeout 15m }
+    Run { helm upgrade --install reapseek (Join-Path $k8s "chart\reapseek") -n reapseek -f (Join-Path $k8s "chart\reapseek\values-reapops.json") --set simulator.live=true --wait --timeout 15m }
 } else {
     Step "Installing Argo CD"
     Run { helm repo add argo https://argoproj.github.io/argo-helm --force-update | Out-Null }
