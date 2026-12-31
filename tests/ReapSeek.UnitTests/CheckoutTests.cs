@@ -109,6 +109,13 @@ public class PaymentTests
         Assert.False(WebhookVerifier.IsValid(header, Body, "", Now));
     }
 
+    [Fact]
+    public void Out_of_range_timestamps_are_rejected_without_throwing()
+    {
+        Assert.False(WebhookVerifier.IsValid("t=99999999999999999,v1=00", Body, Secret, Now));
+        Assert.False(WebhookVerifier.IsValid("t=-99999999999999999,v1=00", Body, Secret, Now));
+    }
+
     [Theory]
     [InlineData("4242424242424242", CardOutcome.RequiresAuthentication)]
     [InlineData("4000000000000002", CardOutcome.Declined)]
